@@ -28,7 +28,14 @@
         .blog-logo-wrapper { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; }
         .blog-logo { width: 80px; height: 80px; }
         .blog-img img { border-top-left-radius: 15px; border-top-right-radius: 15px; height: 220px; object-fit: cover; }
-        .content-padding{ padding-top: 100px; }
+        .content-padding{ padding-top: 0px; }
+        /* Navbar initial (before scroll) */
+        .navbar-init { background-color: #000 !important; transition: background-color 250ms ease, color 250ms ease; }
+        .navbar-init .nav-link { color: #fff !important; }
+        .navbar-init .navbar-brand h1 { color: #fff; }
+        .navbar-init .navbar-toggler { border-color: rgba(255,255,255,0.1); }
+        .navbar-init .navbar-toggler .fa { color: #fff; }
+        
     </style>
 <body>
 
@@ -40,8 +47,8 @@
     </div>
 
     <!-- Navbar & Hero Start -->
-    <div class="container-fluid p-0"> 
-        <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
+    <div class="container-fluid p-0 position-absolute w-100" style="top: 0; left: 0; z-index: 100;"> 
+        <nav class="navbar navbar-expand-lg navbar-init navbar-dark px-4 px-lg-5 py-3 py-lg-0">
             <a href="{{url('/')}}" class="navbar-brand p-0">
                 <h1 class="text-primary"><img src="{{asset ('/assets/img/pandanan-baru/logobaru.svg')}}" class="pr-3 rounded" alt="" style="height: 40px;"></h1>
             </a>
@@ -54,6 +61,38 @@
         </nav>
     </div>
     <!-- Navbar & Hero End -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const nav = document.querySelector('nav.navbar');
+            if (!nav) return;
+
+            function updateNavbar() {
+                if (window.scrollY > 50) {
+                    nav.classList.remove('navbar-init','navbar-dark');
+                    nav.classList.add('navbar-light');
+                } else {
+                    nav.classList.add('navbar-init','navbar-dark');
+                    nav.classList.remove('navbar-light');
+                }
+            }
+
+            // initial state
+            updateNavbar();
+
+            // throttle simple: use requestAnimationFrame for smoother toggling
+            let ticking = false;
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    window.requestAnimationFrame(function () {
+                        updateNavbar();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+        });
+    </script>
 
     <!-- Modal Brosur (Bootstrap 5) -->
     <div class="modal fade" id="brosurModal" tabindex="-1" aria-labelledby="brosurModalLabel" aria-hidden="true">
